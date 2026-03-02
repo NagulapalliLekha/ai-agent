@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>AI Agent</title>
+</head>
+<body>
+<h2>AI Agent Chat</h2>
+
+<div id="chat"></div>
+
+<input id="msg" placeholder="Type message..." />
+<button onclick="send()">Send</button>
+
+<script>
+const sessionId = "session-1";
+
+async function send() {
+  const msg = document.getElementById("msg").value;
+  document.getElementById("msg").value = "";
+
+  document.getElementById("chat").innerHTML += "<b>You:</b> " + msg + "<br>";
+
+  const res = await fetch("http://localhost:8000/chat", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({
+      session_id: sessionId,
+      message: msg
+    })
+  });
+
+  const data = await res.json();
+  document.getElementById("chat").innerHTML +=
+    "<b>Agent:</b> " + data.response + "<br>";
+}
+</script>
+</body>
+</html>
